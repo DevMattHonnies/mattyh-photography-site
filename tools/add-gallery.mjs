@@ -6,7 +6,7 @@
 //     [--meta "SEO description"] [--seo "Bonnie Raitt | Oregon Concert Photographer"] [--max 24] [--cover 3]
 //
 // --cat is one of: portraits, seniors, weddings, concerts.   --max keeps the first N files (sorted by name).
-// --cover picks which image (1-based) is the gallery cover. Needs ImageMagick (`convert`) or Python 3 with Pillow.
+// --cover picks which image (1-based) is the gallery cover. Needs ImageMagick (`convert`), Python 3 with Pillow, or macOS (falls back to `sips`).
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -22,7 +22,16 @@ if (!SITE.categories[cat]) { console.error('cat must be one of ' + Object.keys(S
 
 const files = fs.readdirSync(folder).filter(f => /\.jpe?g$/i.test(f)).sort().slice(0, max);
 if (!files.length) { console.error('No JPEGs in ' + folder); process.exit(1); }
-const hasMagick = (() => { try { execFileSync('convert', ['-version'], { stdio: 'ignore' }); return true; } catch { return false; } })();
+const has = (cmd, args) => { try { execFileSync(cmd, args, { stdio: 'ignore' }); return true; } catch { return false; } };
+const hasMagick = has('convert', ['-version']);
+const hasPillow = !hasMagick && has('python3', ['-c', 'import PIL']);
+// macOS fallback: sips ships with the system. Resizes by width without upscaling and converts to sRGB.
+const sipsResize = (src, out, w) => {
+  const info = execFileSync('sips', ['-g', 'pixelWidth', src], { encoding: 'utf8' });
+  const srcW = +(info.match(/pixelWidth:\s*(\d+)/) || [])[1] || w;
+  const target = Math.min(w, srcW);
+  execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '82', '-m', '/System/Library/ColorSync/Profiles/sRGB Profile.icc', '--resampleWidth', String(target), src, '--out', out], { stdio: 'ignore' });
+};
 const ids = [];
 files.forEach((f, i) => {
   const id = `${slug}-${String(i + 1).padStart(3, '0')}`;
@@ -31,6 +40,7 @@ files.forEach((f, i) => {
     const out = path.join(ROOT, 'images', `${id}-${w}.jpg`);
     if (fs.existsSync(out)) continue;
     if (hasMagick) execFileSync('convert', [path.join(folder, f), '-auto-orient', '-resize', `${w}x>`, '-quality', '82', '-strip', '-colorspace', 'sRGB', out]);
+    else if (!hasPillow) sipsResize(path.join(folder, f), out, w);
     else execFileSync('python3', ['-c', `from PIL import Image, ImageOps; im=ImageOps.exif_transpose(Image.open(${JSON.stringify(path.join(folder, f))})).convert('RGB'); im.thumbnail((${w}, 100000)); im.save(${JSON.stringify(out)}, quality=82, optimize=True)`]);
   }
   process.stdout.write(`\r${i + 1}/${files.length} ${f}      `);

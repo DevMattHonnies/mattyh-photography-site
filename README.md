@@ -36,6 +36,7 @@ Requires Node 18 or newer. Nothing to install.
   - `blackout`: dates to block, e.g. `["2027-07-04", "2027-12-25"]`
 - **Blog post:** add a `.md` file in `content/blog/` with the same front-matter as the existing posts. `{{gallery: id1, id2}}` on its own line inserts a photo grid.
 - **Add a gallery:** drop photos into `images/` as `<id>-500.jpg`, `<id>-1000.jpg`, `<id>-1500.jpg`, then add an entry under `galleries` in `content/site.json` and list the id in `order`.
+  Or run `node tools/add-gallery.mjs --folder <jpegs> --slug <slug> --title "Name" --subtitle "Venue" --cat concerts --max 20`, which resizes, names the files and registers the gallery for you. It uses ImageMagick or Pillow if present and falls back to macOS `sips`. Files are taken in filename order, so if the export mixes two camera bodies, copy the picks into a folder with a numeric prefix in capture order first.
 - **Email / phone in the footer:** fill `business.email` and `business.phone`.
 
 ## Hosting (free) and forms
