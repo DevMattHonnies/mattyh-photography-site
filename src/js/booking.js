@@ -43,6 +43,8 @@
   next1.addEventListener('click', () => {
     const p = pkgById(state.pkg);
     if (cfg.mode === 'calcom' && cfg.calcom.username) return showCal(p);
+    // App mode: hand the client to the shared bookings app with the package preselected.
+    if (cfg.mode === 'app' && cfg.appUrl) { location.href = cfg.appUrl.replace(/\/$/, '') + '/book#' + encodeURIComponent(p.id); return; }
     document.getElementById('step2-title').textContent = p.consult ? 'Pick a time for our call' : 'Pick a date';
     document.getElementById('step2-help').textContent = p.consult
       ? `${p.name} starts with a short video call to plan the day. Choose a day and time that suits you for the call.`

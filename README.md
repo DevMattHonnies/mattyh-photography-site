@@ -52,6 +52,8 @@ Alternatives: Cloudflare Pages or GitHub Pages also host it free, but they have 
 
 ## Booking modes
 
+**App mode (the shared bookings app).** When the bookings, payments and contracts app (`~/mattyh-bookings-app`) is hosted, set `booking.mode` to `"app"` and `booking.appUrl` to the app's address for this brand, including the brand path, for example `"https://book.mattyhphotos.com/mattyh"`. The booking page then hands the client to the app as soon as they pick a package (the package is preselected there), and the app shows live calendar availability, takes the deposit or full payment through Stripe and sends the contract. Leave `appUrl` empty and the page falls back to request mode.
+
 **Request mode (default, works out of the box).** The client picks a package, a date and a time of day, fills in their details, and the request is emailed to you. You confirm, send your agreement and deposit invoice (Square, Stripe, Venmo, whatever you use today), and the date is held once the deposit is in. Nothing to subscribe to.
 
 **Calendar mode (optional, still free).** If you want clients to see your real availability and pay the deposit on the spot:
