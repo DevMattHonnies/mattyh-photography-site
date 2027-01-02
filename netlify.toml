@@ -6,3 +6,10 @@
   for = "/images/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Old Pixieset URL that differs only by case.
+[[redirects]]
+  from = "/Investment/"
+  to = "/investment/"
+  status = 301
+  force = true
