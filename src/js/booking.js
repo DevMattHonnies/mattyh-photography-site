@@ -59,6 +59,8 @@
   const pickFromHash = () => {
     const hashPkg = location.hash.replace('#', '');
     if (!hashPkg || !pkgById(hashPkg)) return;
+    // App mode: the session is already chosen, so hand over at once instead of showing this page's first step.
+    if (cfg.mode === 'app' && cfg.appUrl) { location.replace(cfg.appUrl.replace(/\/$/, '') + '/book#' + encodeURIComponent(hashPkg)); return; }
     const r = radios.find(x => x.value === hashPkg);
     if (r) { r.checked = true; r.dispatchEvent(new Event('change')); if (state.step !== 1) { state.date = null; state.time = null; go(1); } }
   };
