@@ -1615,7 +1615,7 @@
   "title": "Let's start our creative journey"
  },
  "booking": {
-  "mode": "request",
+  "mode": "app",
   "calcom": {
    "username": "",
    "events": {
@@ -1646,7 +1646,7 @@
    "blackout": []
   },
   "formEndpoint": "",
-  "appUrl": "",
+  "appUrl": "https://book.mattyhphotos.com",
   "confirmText": "Thanks! Your request is in. I'll confirm your date within one business day and send over a short agreement and the deposit invoice (half the session cost). Once the deposit is in, the date is yours and the balance is due on the day.",
   "promise": "I confirm every request personally within one business day.",
   "confirmTextConsult": "Thanks! Your request is in. I'll reach out within one business day to set up our call or meeting. We'll plan the session and agree on the cost together, and nothing is due until we've both said yes."
